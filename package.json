@@ -1,0 +1,26 @@
+{
+  "name": "indian-legal-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Configurable date, fee and due diligence utilities for Indian legal workflows",
+  "type": "module",
+  "license": "MIT",
+  "author": "Aniket Jayprakash Shinde",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "example": "npm run build && node examples/demo.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

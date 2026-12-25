@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as t from '../dist/index.js';
+test('calendar days cross leap day',()=>assert.equal(t.addCalendarDays('2028-02-28',2),'2028-03-01'));
+test('invalid calendar date rejected',()=>assert.throws(()=>t.addCalendarDays('2026-02-30',1)));
+test('negative and fractional days rejected',()=>{assert.throws(()=>t.addCalendarDays('2026-01-01',-1));assert.throws(()=>t.addCalendarDays('2026-01-01',1.5));});
+test('working days skip weekend and explicit holiday',()=>assert.equal(t.addWorkingDays('2026-12-24',1,{holidays:['2026-12-25']}),'2026-12-28'));
+test('custom weekends and zero days',()=>{assert.equal(t.addWorkingDays('2026-12-25',1,{weekend:[0]}),'2026-12-26');assert.equal(t.addWorkingDays('2026-12-25',0),'2026-12-25');});
+test('all days weekend rejected',()=>assert.throws(()=>t.addWorkingDays('2026-12-25',1,{weekend:[0,1,2,3,4,5,6]})));
+test('signed days and status boundaries',()=>{assert.equal(t.daysUntil('2026-12-25','2026-12-24'),-1);assert.equal(t.deadlineStatus('2026-12-25','2026-12-24'),'overdue');assert.equal(t.deadlineStatus('2026-12-25','2026-12-25'),'due-today');assert.equal(t.deadlineStatus('2026-12-25','2026-12-26'),'upcoming');assert.equal(t.deadlineStatus('2026-12-25','2027-03-01'),'future');});
+test('fee rounding, fixed component, caps and floor',()=>{assert.equal(t.estimateFee(101,{rateBps:5000}),51);assert.equal(t.estimateFee(10000,{rateBps:100,fixedPaise:20}),120);assert.equal(t.estimateFee(10000,{rateBps:100,maximumPaise:50}),50);assert.equal(t.estimateFee(10000,{rateBps:100,minimumPaise:150}),150);});
+test('fee input validation',()=>{assert.throws(()=>t.estimateFee(-1,{rateBps:100}));assert.throws(()=>t.estimateFee(100,{rateBps:10,minimumPaise:30,maximumPaise:20}));});
+test('transaction fee uses higher input as base',()=>assert.deepEqual(t.estimateTransactionFees({considerationPaise:100000,marketValuePaise:200000,stampDuty:{rateBps:500},registration:{rateBps:100}}),{basePaise:200000,stampDutyPaise:10000,registrationPaise:2000,totalPaise:12000}));
+test('checklist creates independent templates',()=>{for(const kind of ['property','midc','contract']){const a=t.createChecklist(kind);assert.equal(a.length,6);a[0].status='verified';assert.equal(t.createChecklist(kind)[0].status,'pending');}});
+test('checklist summary and duplicate guard',()=>{const a=t.createChecklist('midc');assert.equal(t.summarizeChecklist(a).pending,6);assert.equal(t.summarizeChecklist(a.map(x=>({...x,status:'verified'}))).complete,true);a[0].status='issue';assert.equal(t.summarizeChecklist(a).issue,1);assert.throws(()=>t.summarizeChecklist([a[0],a[0]]));});

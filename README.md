@@ -1,24 +1,15 @@
 # Indian Legal Toolkit
 
-MIT-licensed TypeScript utilities for Indian legal workflows: configurable dates, fees and due diligence. Not legal advice; verify applicable rules independently.
+MIT-licensed TypeScript toolkit for Indian legal workflows. Configurable dates, fees and review checklists. Not legal advice.
 
-## Getting started
+## Quick start
 
-Requires Node.js 20 or newer.
+Node 20+: `npm install`, `npm test`, `npm run example`.
 
-```sh
-npm install
-npm test
-npm run example
-```
+## Browser demo
 
-Browser demo: [GitHub Pages](https://aniketshinde2001.github.io/Indian-Legal-Toolkit-v0.1.0/) (requires Pages activation).
+[Open demo once GitHub Pages is enabled](https://aniketshinde2001.github.io/Indian-Legal-Toolkit-v0.1.0/).
 
-## API
+Dates use YYYY-MM-DD; working days exclude weekends (customizable) and supplied holidays. Fees use integer paise and basis points (100 = 1%). No statutory rates are supplied. The higher of market value and consideration is an illustrative calculation base, not a universal rule. Checklists cover property, MIDC and contracts. Verify all results against applicable law.
 
-- `addCalendarDays(start, days)` and `addWorkingDays(start, days, options)` exclude the start date. Dates are YYYY-MM-DD; working days default to Saturday/Sunday weekends, with optional supplied holidays.
-- `daysUntil(asOf, deadline)` and `deadlineStatus(asOf, deadline, warningDays)` track deadlines.
-- `estimateFee(basePaise, rule)` and `estimateTransactionFees(input)` use integer paise and basis points (100 = 1%). The higher of consideration and market value is an illustrative base, not a universal legal rule.
-- `createChecklist(kind)` and `summarizeChecklist(items)` support property, MIDC and contract reviews. A checklist is not a legal opinion.
-
-Contributions welcome: see CONTRIBUTING.md. No statutory rates or holiday calendars are supplied. Do not submit confidential client information in issues.
+See source and tests for API examples, and CONTRIBUTING.md for contribution instructions. Do not share confidential data.
